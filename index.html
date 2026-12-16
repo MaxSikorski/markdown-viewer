@@ -122,6 +122,24 @@ Licensed under the MIT License. See LICENSE.
             pointer-events: none;
         }
 
+        /* While reading, the bar slides away on the way down and comes back on the way up. */
+        .header-nav {
+            transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1), padding 0.35s cubic-bezier(0.33, 1, 0.68, 1), background-color 0.35s ease;
+        }
+
+        .header-nav.over-text {
+            padding-top: 16px;
+            padding-bottom: 16px;
+            background: color-mix(in srgb, var(--bg-color) 90%, transparent);
+            border-bottom: 1px solid var(--card-border);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+        }
+
+        .header-nav.away:not(:focus-within) {
+            transform: translateY(-100%);
+        }
+
         .logo,
         .theme-toggle {
             pointer-events: auto;
@@ -3137,6 +3155,8 @@ Licensed under the MIT License. See LICENSE.
                 if (view !== "edit") render();
                 lineTops = null;
                 goToLine(line);
+                // Split and Edit don't scroll the page, so nothing else would bring the bar back.
+                if (view !== "read") document.querySelector(".header-nav").classList.remove("away", "over-text");
                 updateStatus();
             }
 
@@ -3674,6 +3694,22 @@ Licensed under the MIT License. See LICENSE.
                     }
                 } catch (x) {}
             })();
+
+            // ---- Top bar --------------------------------------------------------------
+
+            const topBar = document.querySelector(".header-nav");
+            let lastScroll = 0;
+
+            window.addEventListener("scroll", function () {
+                // iPhones bounce past both ends, which is not a change of direction.
+                const end = document.documentElement.scrollHeight - window.innerHeight;
+                const top = Math.max(0, Math.min(window.scrollY, end));
+                topBar.classList.toggle("over-text", top > 24);
+                if (top <= 24) topBar.classList.remove("away");
+                if (Math.abs(top - lastScroll) < 8) return;
+                topBar.classList.toggle("away", top > lastScroll && top > 80);
+                lastScroll = top;
+            }, { passive: true });
 
             // ---- Theme ----------------------------------------------------------------
 
