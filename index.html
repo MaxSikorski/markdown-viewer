@@ -11,7 +11,8 @@ Licensed under the MIT License. See LICENSE.
     <title>Offline Markdown Reader</title>
     <meta name="description" content="A private, self-contained Markdown reader and editor that works entirely offline.">
     <meta name="theme-color" content="#000000">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: https:; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>M</text></svg>">
     <script>
         try {
@@ -893,6 +894,248 @@ Licensed under the MIT License. See LICENSE.
             gap: 8px;
         }
 
+        .recent {
+            width: min(520px, 100%);
+            margin-top: 56px;
+            text-align: left;
+        }
+
+        .recent-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-left: 20px;
+        }
+
+        .recent-head .section-label {
+            margin: 0;
+        }
+
+        .text-btn {
+            min-height: 44px;
+            padding: 0 20px;
+            border: none;
+            border-radius: 30px;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .text-btn:hover {
+            color: var(--text-color);
+        }
+
+        .recent-list {
+            max-height: 336px;
+            overflow-y: auto;
+            list-style: none;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+        }
+
+        .recent-list li {
+            display: flex;
+            align-items: center;
+        }
+
+        .recent-list li + li {
+            border-top: 1px solid var(--divider);
+        }
+
+        .recent-open {
+            flex: 1;
+            min-width: 0;
+            min-height: 66px;
+            padding: 12px 8px 12px 20px;
+            border: none;
+            background: transparent;
+            color: var(--text-color);
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .recent-open:hover {
+            background: var(--btn-sec-hover);
+        }
+
+        .recent-name,
+        .recent-detail {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .recent-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .recent-detail {
+            margin-top: 4px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .recent-remove {
+            flex: none;
+            width: 44px;
+            height: 44px;
+            margin-right: 8px;
+            border: none;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .recent-remove:hover {
+            background: var(--btn-sec-hover);
+            color: var(--text-color);
+        }
+
+        .recent-note {
+            padding: 14px 20px 0;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .text-btn:focus-visible,
+        .recent-open:focus-visible,
+        .recent-remove:focus-visible,
+        .export-panel button:focus-visible {
+            outline: 2px solid var(--text-color);
+            outline-offset: -2px;
+        }
+
+        /* Above the panes, so the open menu isn't covered by them. */
+        .document-toolbar {
+            position: relative;
+            z-index: 10;
+        }
+
+        .export-menu {
+            position: relative;
+        }
+
+        .export-menu summary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            list-style: none;
+        }
+
+        .export-menu summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .export-menu[open] summary {
+            background: var(--btn-sec-hover);
+        }
+
+        .export-panel {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            display: grid;
+            min-width: 170px;
+            padding: 6px;
+            background: var(--bg-color);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+        }
+
+        .export-panel button {
+            min-height: 44px;
+            padding: 0 14px;
+            border: none;
+            border-radius: 12px;
+            background: transparent;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .export-panel button:hover {
+            background: var(--btn-sec-hover);
+        }
+
+        .image-notice {
+            display: flex;
+            flex: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: -36px 0 44px;
+            padding: 10px 12px 10px 20px;
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .image-notice p {
+            color: var(--text-muted);
+        }
+
+        .image-notice .toolbar-btn {
+            flex: none;
+        }
+
+        [data-view="split"] .image-notice {
+            margin: 0 0 16px;
+        }
+
+        [data-view="edit"] .image-notice {
+            display: none;
+        }
+
+        .blocked-image.can-show::before {
+            content: "Image hidden · ";
+        }
+
+        .dialog-actions .toolbar-btn {
+            flex: none;
+        }
+
+        /* Stays in sight when the row of buttons is wider than the pane. */
+        .format-bar .sync-button {
+            position: sticky;
+            right: 0;
+            background: var(--bg-color);
+        }
+
+        .format-bar .sync-button[aria-pressed="true"],
+        .format-bar .sync-button:hover {
+            background: linear-gradient(var(--btn-sec-hover), var(--btn-sec-hover)), var(--bg-color);
+        }
+
+        @media (max-width: 1400px) {
+            .roomy {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .export-menu {
+                flex: 1;
+            }
+
+            .toolbar-actions .toolbar-btn {
+                padding-right: 6px;
+                padding-left: 6px;
+            }
+        }
+
         .drop-overlay {
             position: fixed;
             inset: 0;
@@ -1118,6 +1361,14 @@ Licensed under the MIT License. See LICENSE.
                 <button class="primary-btn" id="choose-file" type="button">Choose a file</button>
                 <button class="primary-btn secondary-btn" id="new-document" type="button">New document</button>
             </div>
+            <section class="recent" id="recent" aria-labelledby="recent-title" hidden>
+                <div class="recent-head">
+                    <h2 class="section-label" id="recent-title">Recent</h2>
+                    <button class="text-btn" id="clear-recent" type="button">Clear all</button>
+                </div>
+                <ul class="recent-list" id="recent-list"></ul>
+                <p class="recent-note">Kept only in this browser, which may clear them. Save anything important to a file.</p>
+            </section>
         </section>
 
         <section class="document-shell" id="document-view" hidden>
@@ -1134,9 +1385,20 @@ Licensed under the MIT License. See LICENSE.
                 <div class="toolbar-actions">
                     <button class="toolbar-btn" id="new-another" type="button">New</button>
                     <button class="toolbar-btn" id="open-another" type="button">Open</button>
-                    <button class="toolbar-btn" id="print-document" type="button">Print<span class="wide-only"> / PDF</span></button>
+                    <details class="export-menu" id="export-menu">
+                        <summary class="toolbar-btn">Export</summary>
+                        <div class="export-panel">
+                            <button id="copy-page" type="button">Copy page</button>
+                            <button id="print-document" type="button">Print / PDF</button>
+                        </div>
+                    </details>
                     <button class="toolbar-btn solid" id="save-document" type="button">Save</button>
                 </div>
+            </div>
+
+            <div class="image-notice" id="image-notice" hidden>
+                <p id="image-notice-text"></p>
+                <button class="toolbar-btn" id="show-images" type="button">Show images</button>
             </div>
 
             <div class="panes">
@@ -1152,7 +1414,8 @@ Licensed under the MIT License. See LICENSE.
                         <button type="button" data-format="quote" title="Quote" aria-label="Quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M9 7h11M9 12h11M9 17h7"></path></svg></button>
                         <button type="button" data-format="code" title="Code" aria-label="Code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"></path></svg></button>
                         <button type="button" data-format="table" title="Table" aria-label="Table"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM3 10h18M12 4v16"></path></svg></button>
-                        <button class="sync-button" id="sync-scroll" type="button" title="Scroll both sides together"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M5 7l3-3 3 3M5 17l3 3 3-3M16 4v16M13 7l3-3 3 3M13 17l3 3 3-3"></path></svg>Sync scroll</button>
+                        <button type="button" data-format="photo" title="Add a photo" aria-label="Add a photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM8.500 10a1.500 1.500 0 100-3 1.500 1.500 0 000 3zM21 15l-5-5L5 20"></path></svg></button>
+                        <button class="sync-button" id="sync-scroll" type="button" title="Scroll both sides together"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M5 7l3-3 3 3M5 17l3 3 3-3M16 4v16M13 7l3-3 3 3M13 17l3 3 3-3"></path></svg>Sync<span class="roomy"> scroll</span></button>
                     </div>
                     <textarea id="editor" aria-label="Markdown source" placeholder="Start writing…" spellcheck="true" autocapitalize="sentences"></textarea>
                 </div>
@@ -1164,8 +1427,10 @@ Licensed under the MIT License. See LICENSE.
 
     <input type="file" id="file-input" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
 
+    <input type="file" id="photo-input" accept="image/*" multiple hidden>
+
     <div class="drop-overlay" id="drop-overlay" aria-hidden="true">
-        <div class="drop-overlay-message">Drop to read.</div>
+        <div class="drop-overlay-message" id="drop-message">Drop to read.</div>
     </div>
 
     <dialog class="dialog" id="unsaved-dialog" aria-labelledby="unsaved-title">
@@ -1173,6 +1438,7 @@ Licensed under the MIT License. See LICENSE.
         <p id="unsaved-message"></p>
         <div class="dialog-actions">
             <button class="toolbar-btn solid" type="button" data-choice="save">Save</button>
+            <button class="toolbar-btn" type="button" data-choice="later">Keep in Recent</button>
             <button class="toolbar-btn" type="button" data-choice="discard">Don’t save</button>
             <button class="toolbar-btn" type="button" data-choice="cancel">Cancel</button>
         </div>
@@ -1184,6 +1450,15 @@ Licensed under the MIT License. See LICENSE.
         <div class="dialog-actions">
             <button class="toolbar-btn solid" type="button" data-choice="copy">Save a copy</button>
             <button class="toolbar-btn" type="button" data-choice="overwrite">Overwrite</button>
+            <button class="toolbar-btn" type="button" data-choice="cancel">Cancel</button>
+        </div>
+    </dialog>
+
+    <dialog class="dialog" id="remove-dialog" aria-labelledby="remove-title">
+        <h2 id="remove-title"></h2>
+        <p id="remove-message"></p>
+        <div class="dialog-actions">
+            <button class="toolbar-btn solid" type="button" data-choice="remove">Remove</button>
             <button class="toolbar-btn" type="button" data-choice="cancel">Cancel</button>
         </div>
     </dialog>
@@ -1258,6 +1533,12 @@ Licensed under the MIT License. See LICENSE.
             const saveButton = document.getElementById("save-document");
             const unsavedDialog = document.getElementById("unsaved-dialog");
             const conflictDialog = document.getElementById("conflict-dialog");
+            const removeDialog = document.getElementById("remove-dialog");
+            const photoInput = document.getElementById("photo-input");
+            const exportMenu = document.getElementById("export-menu");
+            const imageNotice = document.getElementById("image-notice");
+            const recentSection = document.getElementById("recent");
+            const recentList = document.getElementById("recent-list");
             const toast = document.getElementById("toast");
             const syncButton = document.getElementById("sync-scroll");
             const viewButtons = {
@@ -1266,8 +1547,8 @@ Licensed under the MIT License. See LICENSE.
                 edit: document.getElementById("view-edit")
             };
 
-            // The open document: { name, handle, baseline, eol, endings, bom, bytes, editable }.
-            // "baseline" is the text as last opened or saved, "bytes" the same thing as it is on disk.
+            // The open document: see showDocument. "baseline" is the text as last opened or saved,
+            // "fullBaseline" that text with its photos, and "bytes" the same thing as it is on disk.
             // Each document gets its own object, so a slow save can't finish into a different one.
             let doc = null;
             let renderedText = null;
@@ -1278,7 +1559,7 @@ Licensed under the MIT License. See LICENSE.
             let dragDepth = 0;
             let saveQueue = Promise.resolve();
             let latestOpen = 0;
-            let pickedOver = "";
+            let pickedOver = { doc: null, text: "", isDiscarding: false };
 
             // ---- Rendering ------------------------------------------------------------
 
@@ -1299,7 +1580,9 @@ Licensed under the MIT License. See LICENSE.
 
             function safeImageUrl(value) {
                 const url = String(value || "").trim();
-                return /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/i.test(url) ? url : "";
+                const picture = url.match(/^data:image\/(?:png|jpeg|gif|webp);base64,([A-Za-z0-9+/]+)=*$/i);
+                // One letter left over can't be a picture: the data is broken.
+                return picture && picture[1].length % 4 !== 1 ? url : "";
             }
 
             function linkPreview(url) {
@@ -1418,14 +1701,45 @@ Licensed under the MIT License. See LICENSE.
                 return tokens[index].meta && tokens[index].meta.blocked ? "</span>" : "</a>";
             };
 
-            rules.image = function (tokens, index) {
-                const url = safeImageUrl(tokens[index].attrGet("src"));
+            // Shown: the document's own photos, pictures written into its text, and web pictures whose
+            // exact address was approved with Show images. The rest is only named.
+            rules.image = function (tokens, index, options, env) {
+                const source = tokens[index].attrGet("src");
                 const alt = escapeHtml(tokens[index].content);
-                if (!url) {
-                    return "<span class=\"blocked-image\" title=\"Only embedded PNG, JPEG, GIF, and WebP images are shown offline\">" + (alt || "Untitled image") + "</span>";
+                const isPhoto = Boolean(doc && source) && doc.photos.some(function (photo) { return photo.url === source; });
+                const isApproved = Boolean(doc) && doc.shownImages.has(source);
+                const url = isPhoto || isApproved ? source : safeImageUrl(source);
+                if (url) {
+                    return "<img class=\"embedded-image\" src=\"" + escapeHtml(url) + "\" alt=\"" + alt + "\" referrerpolicy=\"no-referrer\">";
                 }
-                return "<img class=\"embedded-image\" src=\"" + escapeHtml(url) + "\" alt=\"" + alt + "\">";
+                const isWeb = /^https:\/\//i.test(source);
+                if (isWeb && env.hiddenImages) env.hiddenImages.add(source);
+                return "<span class=\"blocked-image" + (isWeb ? " can-show" : "") + "\" title=\"" + (isWeb ? "Hidden until you press Show images" : "This kind of picture can’t be shown here") + "\">" + (alt || "Untitled image") + "</span>";
             };
+
+            // Many READMEs write pictures as HTML. This one tag counts as a picture when it points to the
+            // web or holds the picture itself; only its address and description are used.
+            markdown.inline.ruler.before("autolink", "html_image", function (state, silent) {
+                if (state.src.slice(state.pos, state.pos + 4).toLowerCase() !== "<img") return false;
+                const tag = state.src.slice(state.pos).match(/^<img(?=[\s/>])(?:"[^"]*"|'[^']*'|[^"'<>])*>/i);
+                if (!tag) return false;
+                const values = {};
+                for (const found of tag[0].slice(4, -1).matchAll(/([^\s"'>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g)) {
+                    const name = found[1].toLowerCase();
+                    const value = found[2] || found[3] || found[4] || "";
+                    if (!Object.hasOwn(values, name)) values[name] = value.replace(/&amp;/g, "&").trim();
+                }
+                const source = values.src || "";
+                if (!/^https:\/\//i.test(source) && !safeImageUrl(source)) return false;
+                if (!silent) {
+                    const token = state.push("image", "img", 0);
+                    token.attrs = [["src", state.md.normalizeLink(source)], ["alt", ""]];
+                    token.content = values.alt || "";
+                    token.children = [];
+                }
+                state.pos += tag[0].length;
+                return true;
+            });
 
             function lineAttribute(token) {
                 const line = token.attrGet("data-line");
@@ -1453,15 +1767,15 @@ Licensed under the MIT License. See LICENSE.
                 return hasSetting ? end : 0;
             }
 
-            function renderMarkdown(source) {
+            function renderMarkdown(source, env) {
                 const lines = source.split("\n");
                 const end = frontMatterEnd(lines);
-                if (!end) return markdown.render(source);
+                if (!end) return markdown.render(source, env || {});
                 const details = lines.slice(1, end).join("\n");
                 // Blank lines take its place, so every later line keeps its number.
                 return "<details class=\"front-matter\" data-line=\"0\"><summary>File details</summary><pre>"
                     + escapeHtml(details) + "</pre></details>\n"
-                    + markdown.render("\n".repeat(end + 1) + lines.slice(end + 1).join("\n"));
+                    + markdown.render("\n".repeat(end + 1) + lines.slice(end + 1).join("\n"), env || {});
             }
 
             function render() {
@@ -1471,7 +1785,9 @@ Licensed under the MIT License. See LICENSE.
                 const details = markdownContent.querySelector(".front-matter");
                 const detailsOpen = Boolean(details && details.open);
                 renderedText = editor.value;
-                markdownContent.innerHTML = renderMarkdown(renderedText);
+                const env = { references: photoReferences(), hiddenImages: new Set() };
+                markdownContent.innerHTML = renderMarkdown(renderedText, env);
+                showImageNotice(env.hiddenImages);
                 if (detailsOpen && markdownContent.querySelector(".front-matter")) {
                     markdownContent.querySelector(".front-matter").open = true;
                 }
@@ -1523,7 +1839,7 @@ Licensed under the MIT License. See LICENSE.
                 });
             }
 
-            [unsavedDialog, conflictDialog].forEach(function (dialog) {
+            [unsavedDialog, conflictDialog, removeDialog].forEach(function (dialog) {
                 dialog.addEventListener("click", function (event) {
                     if (event.target.dataset.choice) dialog.close(event.target.dataset.choice);
                 });
@@ -1544,25 +1860,56 @@ Licensed under the MIT License. See LICENSE.
                 event.returnValue = "";
             }
 
-            // Unsaved text is kept for this tab only, so a reload or a crash doesn't lose it. Text too
-            // long for that leaves the last copy that did fit.
+            // Unsaved text is also kept for this tab, where it can be written at the very last moment, so
+            // a reload brings it straight back. Text too long for that comes back from Recent; the last
+            // copy that did fit stays as a spare.
             function keepDraft() {
                 window.clearTimeout(draftTimer);
                 try {
                     if (!isDirty()) {
                         sessionStorage.removeItem("draft");
+                        sessionStorage.removeItem("draft-place");
                         return;
                     }
+                    keepDraftPlace(editor.value.length > MAX_DRAFT_LENGTH);
                     if (editor.value.length > MAX_DRAFT_LENGTH) return;
-                    const draft = { name: doc.name, text: editor.value, eol: doc.eol, bom: doc.bom, view: currentView() };
-                    if (doc.endings) {
-                        // Only files with mixed line endings need their old text too, if there's room.
+                    const draft = {
+                        name: doc.name,
+                        text: editor.value,
+                        eol: doc.eol,
+                        bom: doc.bom,
+                        view: currentView(),
+                        everSaved: doc.everSaved,
+                        isDownload: doc.isDownload,
+                        // Photos that don't fit, or are still on their way, come back from Recent.
+                        photosElsewhere: doc.photos.length > 0 || Boolean(doc.photosReady),
+                        photoNames: doc.photosReady ? doc.photoNames : photosToStore(doc, editor.value).map(nameOf)
+                    };
+                    const extras = {};
+                    // Files with mixed line endings need their old text too.
+                    if (doc.endings) Object.assign(extras, { baseline: doc.baseline, fullBaseline: doc.fullBaseline, endings: doc.endings });
+                    if (doc.photos.length) {
+                        const photos = photosToStore(doc, editor.value);
+                        Object.assign(extras, { photos: photos, tail: tailToStore(doc, photos), photosElsewhere: false });
+                    }
+                    if (Object.keys(extras).length) {
                         try {
-                            sessionStorage.setItem("draft", JSON.stringify(Object.assign({ baseline: doc.baseline, endings: doc.endings }, draft)));
+                            sessionStorage.setItem("draft", JSON.stringify(Object.assign({}, draft, extras)));
                             return;
                         } catch {}
                     }
                     sessionStorage.setItem("draft", JSON.stringify(draft));
+                } catch {
+                    keepDraftPlace(true);
+                }
+            }
+
+            // Where the draft is in Recent. Small, so it can be written again after every change there.
+            // "isAhead" means the text there is newer than the draft.
+            function keepDraftPlace(isAhead) {
+                if (!doc) return;
+                try {
+                    sessionStorage.setItem("draft-place", JSON.stringify({ recent: doc.recent, versions: doc.versions, isAhead: isAhead }));
                 } catch {}
             }
 
@@ -1583,9 +1930,30 @@ Licensed under the MIT License. See LICENSE.
                 }
             }
 
-            function showDocument(details, text, view) {
+            function showDocument(details, text, view, isDiscarding) {
                 latestOpen += 1;
-                doc = Object.assign({ name: "Untitled.md", handle: null, baseline: text, eol: "\n", endings: null, bom: false, bytes: null, editable: true }, details);
+                // Everything that could fail comes before the old document is let go.
+                (details.photos || []).forEach(makePhotoUrl);
+                leaveDocument(isDiscarding);
+                doc = Object.assign({
+                    name: "Untitled.md",
+                    handle: null,
+                    baseline: text,
+                    fullBaseline: text,
+                    eol: "\n",
+                    endings: null,
+                    bom: false,
+                    bytes: null,
+                    editable: true,
+                    everSaved: false,       // saved to a file from here at least once
+                    photos: [],             // { label, line, wasUsed, url }, kept apart from the text
+                    tail: "",               // the end of the file that held those photos, exactly
+                    photosReady: null,      // a promise while photos are still being fetched from Recent
+                    shownImages: new Set(), // web pictures someone agreed to load
+                    isDownload: false,      // last saved as a download, which nobody can check
+                    recent: "",             // its id in Recent, once it is there
+                    versions: []            // the versions of that entry that are this document's own
+                }, details);
                 editor.value = text;
                 editor.setSelectionRange(0, 0);
                 editor.scrollTop = 0;
@@ -1605,21 +1973,37 @@ Licensed under the MIT License. See LICENSE.
                 if (currentView() === "read") animateIn([document.querySelector(".document-toolbar"), markdownContent]);
             }
 
-            function newDocument() {
-                showDocument({}, "", "split");
+            function newDocument(approval) {
+                showDocument({}, "", "split", approval.isDiscarding);
             }
 
             // Runs the action now, or after asking what to do with unsaved changes. The old document
             // stays open and unsaved until another one really takes its place. The action gets the text
-            // that may be replaced, because files can open slowly and people keep typing.
+            // that may be replaced, because files can open slowly and people keep typing, and whether
+            // it may be thrown away: that only counts if the action really replaces it.
             async function guard(action) {
                 if (dialogIsOpen()) return;
+                let isDiscarding = false;
                 // Asks again when someone kept typing while the save was running.
                 while (isDirty()) {
                     document.getElementById("unsaved-message").textContent = doc.name + " has changes that aren’t saved yet.";
                     const choice = await ask(unsavedDialog);
                     if (choice === "cancel") return;
-                    if (choice === "discard") break;
+                    if (choice === "discard") {
+                        isDiscarding = true;
+                        break;
+                    }
+                    if (choice === "later") {
+                        const old = doc;
+                        let text;
+                        do {
+                            // Again if someone typed on while it was being stored.
+                            text = editor.value;
+                            if (!(await keepRecent(old, text))) return;
+                        } while (doc === old && editor.value !== text);
+                        if (doc === old) break;
+                        continue;
+                    }
                     const result = await save(false);
                     if (!result) return;
                     if (result === "downloaded") {
@@ -1628,7 +2012,7 @@ Licensed under the MIT License. See LICENSE.
                         return;
                     }
                 }
-                await action(editor.value);
+                await action({ doc: doc, text: editor.value, isDiscarding: isDiscarding });
             }
 
             // ---- Opening --------------------------------------------------------------
@@ -1656,7 +2040,7 @@ Licensed under the MIT License. See LICENSE.
             // The endings for the changed text: lines nobody touched keep the one they had.
             function updateEndings(target, text) {
                 if (!target.endings) return null;
-                const before = target.baseline.split("\n");
+                const before = target.fullBaseline.split("\n");
                 const after = text.split("\n");
                 const shortest = Math.min(before.length, after.length);
                 let head = 0;
@@ -1696,7 +2080,7 @@ Licensed under the MIT License. See LICENSE.
             }
 
             // "read" gives the file; "handle" is how to save it again, where the browser has that.
-            async function openFile(read, handle, replaceable) {
+            async function openFile(read, handle, approval, extras) {
                 latestOpen += 1;
                 const thisOpen = latestOpen;
                 let details;
@@ -1719,25 +2103,27 @@ Licensed under the MIT License. See LICENSE.
                     }
                     const bom = text.charAt(0) === "\uFEFF";
                     if (bom) text = text.slice(1);
-                    details = Object.assign({ name: file.name, handle: handle || null, bom: bom, bytes: bytes, editable: editable }, readLineEndings(text));
+                    details = Object.assign({ name: file.name, handle: handle || null, bom: bom, bytes: bytes, editable: editable }, readLineEndings(text), extras);
                 } catch {
                     showToast("The browser could not read that file.");
                     return;
                 }
                 // Something else was opened while this file was being read.
                 if (thisOpen !== latestOpen) return;
-                const show = function () {
-                    showDocument(details, text.replace(/\r\n?/g, "\n"), "read");
+                const show = function (agreed) {
+                    const full = text.replace(/\r\n?/g, "\n");
+                    const split = splitPhotos(full);
+                    showDocument(Object.assign(details, { fullBaseline: full, photos: split.photos, tail: split.tail }), split.body, "read", agreed.isDiscarding);
                     if (!details.editable) showToast("This file isn’t UTF-8 text, so it opened for reading only.");
                 };
                 // Or someone typed in the old document meanwhile, after agreeing to replace it.
-                if (editor.value === replaceable) show();
+                if (doc === approval.doc && editor.value === approval.text) show(approval);
                 else await guard(show);
             }
 
-            async function pickFile(replaceable) {
+            async function pickFile(approval) {
                 if (!window.showOpenFilePicker) {
-                    pickedOver = replaceable;
+                    pickedOver = approval;
                     fileInput.value = "";
                     fileInput.click();
                     return;
@@ -1753,15 +2139,15 @@ Licensed under the MIT License. See LICENSE.
                     showToast("Press Open once more to choose a file.");
                     return;
                 }
-                await openHandle(handle, replaceable);
+                await openHandle(handle, approval);
             }
 
-            function openHandle(handle, replaceable) {
-                return openFile(function () { return handle.getFile(); }, handle, replaceable);
+            function openHandle(handle, approval) {
+                return openFile(function () { return handle.getFile(); }, handle, approval);
             }
 
-            function openPlainFile(file, replaceable) {
-                return openFile(function () { return file; }, null, replaceable);
+            function openPlainFile(file, approval) {
+                return openFile(function () { return file; }, null, approval);
             }
 
             fileInput.addEventListener("change", function () {
@@ -1781,6 +2167,9 @@ Licensed under the MIT License. See LICENSE.
 
             document.addEventListener("dragenter", function (event) {
                 if (!hasFiles(event)) return;
+                const items = Array.from(event.dataTransfer.items || []);
+                const isPhotos = Boolean(doc) && items.length > 0 && items.every(function (item) { return /^image\//.test(item.type); });
+                document.getElementById("drop-message").textContent = isPhotos ? "Drop to add." : "Drop to read.";
                 dragDepth += 1;
                 dropOverlay.classList.add("visible");
             });
@@ -1796,19 +2185,26 @@ Licensed under the MIT License. See LICENSE.
                 dropOverlay.classList.remove("visible");
                 if (!hasFiles(event)) return;
                 const file = event.dataTransfer.files[0];
+                if (doc && file && /^image\//.test(file.type)) {
+                    addPhotos(Array.from(event.dataTransfer.files));
+                    return;
+                }
                 const item = Array.from(event.dataTransfer.items || []).find(function (entry) { return entry.kind === "file"; });
                 // Both must be taken now: the browser empties the drop as soon as this handler ends.
                 const pendingHandle = item && item.getAsFileSystemHandle
                     ? item.getAsFileSystemHandle().catch(function () { return null; })
                     : null;
-                guard(async function (replaceable) {
+                guard(async function (approval) {
+                    latestOpen += 1;
+                    const thisDrop = latestOpen;
                     const handle = await pendingHandle;
+                    if (thisDrop !== latestOpen) return;
                     if (handle && handle.kind === "directory") {
                         showToast("That’s a folder. Drop a Markdown file instead.");
                     } else if (handle) {
-                        await openHandle(handle, replaceable);
+                        await openHandle(handle, approval);
                     } else {
-                        await openPlainFile(file, replaceable);
+                        await openPlainFile(file, approval);
                     }
                 });
             });
@@ -1874,11 +2270,19 @@ Licensed under the MIT License. See LICENSE.
                 if (target !== doc) return "";
                 if (!asCopy && target.handle && !isDirty()) return "saved";
                 // Taken before anything is waited for: by then another document may be open.
-                const text = editor.value;
+                let text = editor.value;
                 try {
+                    if (target.photosReady) await target.photosReady;
+                    const fence = missingFence(target, text);
+                    if (fence) {
+                        const end = text.length;
+                        if (target === doc && editor.value === text) replaceRange(end, end, fence, end, end);
+                        text += fence;
+                    }
+                    const full = fileText(target, text);
                     const handle = await chooseTarget(target, asCopy);
-                    const endings = updateEndings(target, text);
-                    const bytes = encodeText(target, text, endings);
+                    const endings = updateEndings(target, full);
+                    const bytes = encodeText(target, full, endings);
                     if (handle) {
                         const file = await writeToHandle(handle, bytes);
                         Object.assign(target, { handle: handle, name: file.name });
@@ -1886,8 +2290,11 @@ Licensed under the MIT License. See LICENSE.
                         downloadCopy(target.name, bytes);
                     }
                     // Anything typed while the file was being written is still unsaved.
-                    Object.assign(target, { baseline: text, endings: endings, bytes: bytes });
-                    showToast(handle ? "Saved." : "Downloaded a copy.");
+                    Object.assign(target, { baseline: text, fullBaseline: full, endings: endings, bytes: bytes, everSaved: true, isDownload: !handle });
+                    // The words may be the same, but where they were saved is not.
+                    target.keptText = null;
+                    keepRecent(target, target === doc ? editor.value : text);
+                    showToast((handle ? "Saved" : "Downloaded a copy") + (target.isMissingPhotos ? ", but without its photos." : "."));
                     return handle ? "saved" : "downloaded";
                 } catch (error) {
                     if (error.name !== "AbortError") showToast("Couldn’t save. Your changes are still here.");
@@ -1905,6 +2312,686 @@ Licensed under the MIT License. See LICENSE.
                 const result = saveQueue.then(function () { return writeDocument(target, asCopy); });
                 saveQueue = result;
                 return result;
+            }
+
+            // ---- Recent documents ------------------------------------------------------
+
+            // What someone writes or changes is kept in this browser, so closing the tab doesn't lose
+            // it. A file that was only read leaves nothing behind. "list" holds what the start page
+            // shows; "documents" holds the texts, so showing the list never loads them.
+            const MAX_SAVED_RECENT = 30;
+            let database = null;
+            let recentTimer = 0;
+            let keepTime = 0;
+            let keepWarned = false;
+
+            function newId() {
+                return Date.now().toString(36) + Math.random().toString(36).slice(2);
+            }
+
+            function openDatabase() {
+                if (!database) {
+                    database = new Promise(function (resolve, reject) {
+                        const request = window.indexedDB.open("markdown-viewer", 1);
+                        request.onupgradeneeded = function () {
+                            request.result.createObjectStore("list", { keyPath: "id" });
+                            request.result.createObjectStore("documents", { keyPath: "id" });
+                        };
+                        request.onsuccess = function () {
+                            // iPhones close it when the page has been in the background for a while.
+                            request.result.onclose = function () { database = null; };
+                            request.result.onversionchange = function () {
+                                request.result.close();
+                                database = null;
+                            };
+                            resolve(request.result);
+                        };
+                        request.onerror = function () { reject(request.error); };
+                    });
+                    database.catch(function () { database = null; });
+                }
+                return database;
+            }
+
+            // Runs "work(list, documents)" in one go: all of it is stored, or none of it.
+            // Resolves to the result of the request that work returns, if it returns one.
+            async function useRecent(mode, work, isRetry) {
+                const opened = await openDatabase();
+                let transaction;
+                try {
+                    transaction = opened.transaction(["list", "documents"], mode);
+                } catch (error) {
+                    database = null;
+                    if (isRetry) throw error;
+                    return useRecent(mode, work, true);
+                }
+                return new Promise(function (resolve, reject) {
+                    const request = work(transaction.objectStore("list"), transaction.objectStore("documents"));
+                    transaction.oncomplete = function () { resolve(request ? request.result : undefined); };
+                    transaction.onabort = transaction.onerror = function () { reject(transaction.error); };
+                });
+            }
+
+            // Removes an entry, unless it is no longer one of these versions: then another tab is using it.
+            function removeRecent(id, versions) {
+                return useRecent("readwrite", function (list, documents) {
+                    const existing = list.get(id);
+                    existing.onsuccess = function () {
+                        if (!existing.result || !versions.includes(existing.result.version)) return;
+                        list.delete(id);
+                        documents.delete(id);
+                    };
+                }).catch(function () {});
+            }
+
+            // A name to recognise it by: untitled documents go by their first words.
+            function recentTitle(name, text) {
+                if (name !== "Untitled.md") return name;
+                const first = text.split("\n", 50).find(function (line) { return /[\p{L}\p{N}]/u.test(line); });
+                return first ? first.replace(/^[\s#>*+-]+(\[[ xX]\]\s)?/, "").replace(/[*_`]/g, "").slice(0, 80) : name;
+            }
+
+            function removeOldest(list, documents) {
+                const all = list.getAll();
+                all.onsuccess = function () {
+                    all.result.filter(function (entry) { return entry.saved; })
+                        .sort(function (a, b) { return b.updated - a.updated; })
+                        .slice(MAX_SAVED_RECENT)
+                        .forEach(function (entry) {
+                            list.delete(entry.id);
+                            documents.delete(entry.id);
+                        });
+                };
+            }
+
+            async function storeRecent(target, text, saved, version) {
+                const started = performance.now();
+                // Only a real file counts as saved. A download may have been cancelled, so this copy is never
+                // cleared out to make room.
+                const isSafe = saved && !target.isDownload;
+                const entry = { name: target.name, title: recentTitle(target.name, text), saved: isSafe, isDownload: saved && target.isDownload, version: version };
+                const content = {
+                    name: target.name,
+                    text: text,
+                    baseline: target.baseline,
+                    fullBaseline: target.endings ? target.fullBaseline : null,
+                    eol: target.eol,
+                    endings: target.endings,
+                    bom: target.bom,
+                    everSaved: target.everSaved,
+                    isDownload: target.isDownload,
+                    saved: saved,
+                    version: version,
+                    view: target === doc ? currentView() : "read"
+                };
+                const file = { handle: target.handle, bytes: target.handle ? target.bytes : null };
+                if (target.photosReady) await target.photosReady;
+                const photos = photosToStore(target, text);
+                Object.assign(content, { photos: photos, tail: tailToStore(target, photos) });
+                await useRecent("readwrite", function (list, documents) {
+                    const existing = list.get(target.recent);
+                    existing.onsuccess = function () {
+                        const found = existing.result;
+                        // The same document can be open in two tabs. If the other one changed it since,
+                        // this one becomes a document of its own, so neither overwrites the other.
+                        if (found && !target.versions.includes(found.version)) target.recent = newId();
+                        list.put(Object.assign({ id: target.recent, updated: Date.now() }, entry));
+                        try {
+                            documents.put(Object.assign({ id: target.recent }, content, file));
+                        } catch {
+                            // Not every browser can remember which file it was.
+                            documents.put(Object.assign({ id: target.recent, handle: null, bytes: null }, content));
+                        }
+                        removeOldest(list, documents);
+                    };
+                });
+                keepTime = performance.now() - started;
+                if (target === doc && isDirty()) keepDraft();
+            }
+
+            // Resolves to true once the text is safely kept.
+            function keepRecent(target, text) {
+                if (target === doc) window.clearTimeout(recentTimer);
+                recentTimer = target === doc ? 0 : recentTimer;
+                if (!target.editable) return Promise.resolve(false);
+                const saved = text === target.baseline;
+                if (saved && !target.everSaved) {
+                    // Back to how it was opened: there is nothing to keep.
+                    const id = target.recent;
+                    target.recent = "";
+                    target.keptText = null;
+                    return id ? removeRecent(id, target.versions).then(function () { return true; }) : Promise.resolve(true);
+                }
+                if (target.recent && target.keptText === text && target.keptSaved === saved) return target.keeping;
+                target.recent = target.recent || newId();
+                target.keptText = text;
+                target.keptSaved = saved;
+                const version = newId();
+                target.versions = target.versions.slice(-20).concat(version);
+                target.keeping = storeRecent(target, text, saved, version).then(function () {
+                    return true;
+                }, function () {
+                    target.keptText = null;
+                    if (!keepWarned) showToast("This browser couldn’t keep a copy. Save your work to a file.");
+                    keepWarned = true;
+                    return false;
+                });
+                return target.keeping;
+            }
+
+            function keepRecentSoon() {
+                const target = doc;
+                window.clearTimeout(recentTimer);
+                recentTimer = window.setTimeout(function () {
+                    if (doc === target) keepRecent(target, editor.value);
+                }, Math.max(800, keepTime * 4));
+            }
+
+            function flushRecent() {
+                if (doc && recentTimer) keepRecent(doc, editor.value);
+            }
+
+            // Settles the old document before another takes its place, or before starting over.
+            function leaveDocument(isDiscarding) {
+                if (!doc) return Promise.resolve();
+                const old = doc;
+                old.photos.forEach(function (photo) { URL.revokeObjectURL(photo.url); });
+                if (!isDiscarding) {
+                    flushRecent();
+                    return Promise.resolve(old.keeping);
+                }
+                window.clearTimeout(recentTimer);
+                recentTimer = 0;
+                if (!old.recent) return Promise.resolve();
+                // "Don't save" goes back to the last saved version, if there ever was one.
+                return Promise.resolve(old.photosReady).then(function () {
+                    if (!old.everSaved) return removeRecent(old.recent, old.versions);
+                    return old.baseline === null ? undefined : keepRecent(old, old.baseline);
+                });
+            }
+
+            function timeAgo(time) {
+                const minutes = Math.round((Date.now() - time) / 60000);
+                if (minutes < 1) return "just now";
+                const words = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+                if (minutes < 60) return words.format(-minutes, "minute");
+                if (minutes < 60 * 24) return words.format(-Math.round(minutes / 60), "hour");
+                return words.format(-Math.round(minutes / 60 / 24), "day");
+            }
+
+            function recentRow(entry) {
+                const row = document.createElement("li");
+                const open = document.createElement("button");
+                const title = document.createElement("span");
+                const detail = document.createElement("span");
+                const remove = document.createElement("button");
+                open.type = remove.type = "button";
+                open.className = "recent-open";
+                title.className = "recent-name";
+                title.textContent = entry.title;
+                detail.className = "recent-detail";
+                detail.textContent = (entry.saved ? "Saved" : entry.isDownload ? "Downloaded" : "Not saved to a file") + " · " + timeAgo(entry.updated);
+                open.append(title, detail);
+                open.addEventListener("click", function () { openRecent(entry.id); });
+                remove.className = "recent-remove";
+                remove.textContent = "×";
+                remove.setAttribute("aria-label", "Remove " + entry.title);
+                remove.addEventListener("click", async function () {
+                    // The row may be out of date: another tab can have changed the document since.
+                    const now = await useRecent("readonly", function (list) { return list.get(entry.id); }).catch(function () { return null; });
+                    const risk = now && now.isDownload ? "was downloaded, but the browser can’t tell whether that worked." : "has work that isn’t saved to a file.";
+                    if (now && !now.saved && !(await confirmRemoval("Remove this document?", "“" + now.title + "” " + risk + " This can’t be undone."))) return;
+                    if (now) await removeRecent(entry.id, [now.version]);
+                    await showRecent();
+                    (recentList.querySelector("button") || document.getElementById("new-document")).focus();
+                });
+                row.append(open, remove);
+                return row;
+            }
+
+            async function confirmRemoval(title, message) {
+                if (dialogIsOpen()) return false;
+                document.getElementById("remove-title").textContent = title;
+                document.getElementById("remove-message").textContent = message;
+                return await ask(removeDialog) === "remove";
+            }
+
+            async function showRecent() {
+                let entries = [];
+                try {
+                    entries = await useRecent("readonly", function (list) { return list.getAll(); });
+                } catch {}
+                entries.sort(function (a, b) { return b.updated - a.updated; });
+                recentList.replaceChildren.apply(recentList, entries.map(recentRow));
+                recentSection.hidden = !entries.length;
+            }
+
+            async function clearRecent() {
+                let entries = [];
+                try {
+                    entries = await useRecent("readonly", function (list) { return list.getAll(); });
+                } catch {}
+                const unsaved = entries.filter(function (entry) { return !entry.saved; }).length;
+                const message = (unsaved ? unsaved + " of them may not be saved to a file. " : "Files you saved stay where they are. ") + "This can’t be undone.";
+                if (!(await confirmRemoval("Clear all recent documents?", message))) return;
+                await Promise.all(entries.map(function (entry) { return removeRecent(entry.id, [entry.version]); }));
+                await showRecent();
+                document.getElementById("new-document").focus();
+            }
+
+            async function openRecent(id) {
+                latestOpen += 1;
+                const thisOpen = latestOpen;
+                let kept = null;
+                try {
+                    kept = await useRecent("readonly", function (list, documents) { return documents.get(id); });
+                } catch {}
+                if (!kept) {
+                    showToast("That document is no longer here.");
+                    showRecent();
+                    return false;
+                }
+                const place = { recent: id, versions: [kept.version], everSaved: kept.everSaved, isDownload: kept.isDownload };
+                // A saved file may have changed since, so read the file itself where that's possible.
+                if (kept.saved && kept.handle) {
+                    let file = null;
+                    try {
+                        if (await kept.handle.requestPermission({ mode: "read" }) === "granted") file = await kept.handle.getFile();
+                    } catch {}
+                    if (thisOpen !== latestOpen) return true;
+                    if (file) {
+                        await openFile(function () { return file; }, kept.handle, { doc: doc, text: editor.value, isDiscarding: false }, place);
+                        return true;
+                    }
+                }
+                if (thisOpen !== latestOpen) return true;
+                showDocument(Object.assign(place, {
+                    name: kept.name,
+                    handle: kept.handle,
+                    bytes: kept.bytes,
+                    baseline: kept.baseline,
+                    fullBaseline: kept.fullBaseline,
+                    eol: kept.eol,
+                    endings: kept.endings,
+                    bom: kept.bom,
+                    photos: kept.photos,
+                    tail: kept.tail
+                }), kept.text, kept.saved ? "read" : kept.view);
+                if (kept.saved && kept.handle) showToast("The file couldn’t be opened, so this is the copy kept here.");
+                return true;
+            }
+
+            // ---- Photos ---------------------------------------------------------------
+
+            // A photo is stored in the file itself, as one long line at the very end:
+            // [photo-1]: data:image/jpeg;base64,... The text only says ![Alt][photo-1]. Those long lines
+            // would swamp the editor, so they are taken off when a file opens and put back on saving.
+            const PHOTO_LINE = /^\[([^[\]\n]+)\]: (data:image\/(?:png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+)$/;
+            const MAX_PHOTO_SIDE = 1600;
+            const MAX_PHOTOS_LENGTH = 8 * 1024 * 1024;
+
+            // The names between square brackets in a text, the way Markdown compares them: capitals and
+            // spacing don't matter.
+            function namesIn(text) {
+                return new Set(Array.from(text.matchAll(/\[([^[\]]+)\]/g), function (found) {
+                    return markdown.utils.normalizeReference(found[1]);
+                }));
+            }
+
+            function nameOf(photo) {
+                return markdown.utils.normalizeReference(photo.label);
+            }
+
+            function endsWithBlankLine(text) {
+                return !text || /(^|\n)[^\S\n]*\n$/.test(text);
+            }
+
+            // The picture itself, or null when the line only looks like one.
+            function photoBytes(line) {
+                const data = line.match(PHOTO_LINE)[2];
+                try {
+                    return Uint8Array.from(atob(data.slice(data.indexOf(",") + 1)), function (character) { return character.charCodeAt(0); });
+                } catch {
+                    return null;
+                }
+            }
+
+            function splitPhotos(text) {
+                const lines = text.split("\n");
+                let first = lines.length;
+                for (let index = lines.length - 1; index >= 0; index -= 1) {
+                    if (PHOTO_LINE.test(lines[index])) first = index;
+                    else if (lines[index].trim()) break;
+                }
+                const whole = { body: text, tail: "", photos: [] };
+                if (first === lines.length) return whole;
+                const body = first ? lines.slice(0, first).join("\n") + "\n" : "";
+                const photoLines = lines.slice(first).filter(function (line) { return PHOTO_LINE.test(line); });
+                const used = namesIn(body);
+                const photos = photoLines.map(function (line) {
+                    const photo = { label: line.match(PHOTO_LINE)[1], line: line };
+                    photo.wasUsed = used.has(nameOf(photo));
+                    return photo;
+                });
+                // Anything unusual is left alone: inside a code block, part of a paragraph, broken, or
+                // with a name that is there twice.
+                const defined = namesIn((body.match(/^ {0,3}\[[^[\]]+\]:/gm) || []).join(""));
+                const isUnusual = endsInCodeBlock(body) || !endsWithBlankLine(body)
+                    || new Set(photos.map(nameOf)).size !== photos.length
+                    || photos.some(function (photo) { return defined.has(nameOf(photo)) || !photoBytes(photo.line); });
+                return isUnusual ? whole : { body: body, tail: lines.slice(first).join("\n"), photos: photos };
+            }
+
+            // Photos taken out of the text go from the file too. Ones it never used are not ours to drop.
+            function photosToKeep(target, text) {
+                const used = namesIn(text);
+                return target.photos.filter(function (photo) { return !photo.wasUsed || used.has(nameOf(photo)); });
+            }
+
+            // Recent also needs the photos of the last saved text, in case someone goes back to it.
+            function photosToStore(target, text) {
+                const needed = photosToKeep(target, text).concat(photosToKeep(target, target.baseline || ""));
+                return target.photos.filter(function (photo) { return needed.includes(photo); }).map(function (photo) {
+                    return { label: photo.label, line: photo.line, wasUsed: photo.wasUsed };
+                });
+            }
+
+            // The end of the file as it was, or put together again when one of its photos is gone.
+            function tailToStore(target, photos) {
+                const lines = target.tail.split("\n").filter(function (line) { return PHOTO_LINE.test(line); });
+                const left = lines.filter(function (line) { return photos.some(function (photo) { return photo.line === line; }); });
+                if (left.length === lines.length) return target.tail;
+                return left.length ? left.join("\n") + "\n" : "";
+            }
+
+            // Photo lines after a code block that was never closed would be code themselves. Returns the
+            // line that closes it, when that is what it takes.
+            function missingFence(target, text) {
+                const photos = photosToKeep(target, text);
+                const fence = photos.length ? endsInCodeBlock(text) : "";
+                if (!fence) return "";
+                const env = {};
+                markdown.parse(text + "\n\n" + photos.map(function (photo) { return "[" + photo.label + "]: x"; }).join("\n"), env);
+                const areFound = photos.every(function (photo) { return env.references && env.references[nameOf(photo)]; });
+                return areFound ? "" : (text.endsWith("\n") ? "" : "\n") + fence;
+            }
+
+            // The text as it belongs in the file, photos included.
+            function fileText(target, text) {
+                if (text === target.baseline && typeof target.fullBaseline === "string") return target.fullBaseline;
+                const kept = photosToKeep(target, text).map(function (photo) { return photo.line; });
+                if (!kept.length) return text;
+                const isSame = kept.join("\n") === target.tail.split("\n").filter(function (line) { return PHOTO_LINE.test(line); }).join("\n");
+                const gap = endsWithBlankLine(text) ? "" : text.endsWith("\n") ? "\n" : "\n\n";
+                return text + gap + (isSame ? target.tail : kept.join("\n") + "\n");
+            }
+
+            function makePhotoUrl(photo) {
+                const bytes = photoBytes(photo.line);
+                const type = photo.line.match(PHOTO_LINE)[2].match(/image\/\w+/)[0];
+                photo.url = bytes ? URL.createObjectURL(new Blob([bytes], { type: type })) : "";
+            }
+
+            function photoReferences() {
+                const references = {};
+                doc.photos.forEach(function (photo) {
+                    references[markdown.utils.normalizeReference(photo.label)] = { href: photo.url, title: "" };
+                });
+                return references;
+            }
+
+            // After a reload: the tab's own memory has the newest text, and Recent has what is too big
+            // for it, such as photos, or can't go in it, such as which file this is.
+            function fetchRest(target, needsPhotos) {
+                target.photosReady = useRecent("readonly", function (list, documents) {
+                    return documents.get(target.recent);
+                }).then(function (kept) {
+                    if (needsPhotos) {
+                        // Another tab may have taken photos out that this text still has.
+                        const names = kept.photos.map(nameOf);
+                        if (!target.photoNames.every(function (name) { return names.includes(name); })) throw new Error("Photos are gone.");
+                        kept.photos.forEach(makePhotoUrl);
+                        Object.assign(target, { photos: kept.photos, tail: kept.tail });
+                    }
+                    if (!target.versions.includes(kept.version) || kept.baseline === null) return;
+                    Object.assign(target, { baseline: kept.baseline, fullBaseline: kept.fullBaseline, endings: kept.endings, handle: kept.handle, bytes: kept.bytes });
+                }).catch(function () {
+                    if (!needsPhotos) return;
+                    // Leave that entry alone: the photos may still be in there.
+                    Object.assign(target, { recent: "", versions: [], isMissingPhotos: true });
+                    showToast("The photos in this document couldn’t be restored.");
+                }).then(function () {
+                    target.photosReady = null;
+                    if (target !== doc) return;
+                    updateStatus();
+                    if (!needsPhotos) return;
+                    renderedText = null;
+                    if (currentView() !== "edit") render();
+                });
+            }
+
+            function readAsDataUrl(blob) {
+                return new Promise(function (resolve, reject) {
+                    const reader = new FileReader();
+                    reader.onload = function () { resolve(reader.result); };
+                    reader.onerror = function () { reject(reader.error); };
+                    reader.readAsDataURL(blob);
+                });
+            }
+
+            // A GIF without its comments and other hidden blocks. Drawing it again would stop it moving.
+            // Returns null when it isn't put together the usual way.
+            function cleanGif(bytes) {
+                const tableSize = function (flags) { return flags & 128 ? 3 * 2 ** ((flags & 7) + 1) : 0; };
+                const blocksEnd = function (at) {
+                    while (bytes[at]) at += bytes[at] + 1;
+                    return at + 1;
+                };
+                let at = 13 + tableSize(bytes[10]);
+                const parts = [bytes.subarray(0, at)];
+                while (at < bytes.length) {
+                    const start = at;
+                    if (bytes[at] === 0x3B) {
+                        parts.push(bytes.subarray(at, at + 1));
+                        return new Blob(parts, { type: "image/gif" });
+                    }
+                    if (bytes[at] === 0x2C) {
+                        at = blocksEnd(at + 11 + tableSize(bytes[at + 9]));
+                        parts.push(bytes.subarray(start, at));
+                    } else if (bytes[at] === 0x21) {
+                        const kind = bytes[at + 1];
+                        const name = String.fromCharCode.apply(null, bytes.subarray(at + 3, at + 14));
+                        at = blocksEnd(at + 2);
+                        // Timing, and how often it repeats.
+                        if (kind === 0xF9 || (kind === 0xFF && name === "NETSCAPE2.0")) parts.push(bytes.subarray(start, at));
+                    } else {
+                        return null;
+                    }
+                }
+                return null;
+            }
+
+            // Draws the photo again, smaller. That also leaves out what cameras hide in the file, such as
+            // where it was taken.
+            async function shrinkPhoto(file) {
+                const gif = file.type === "image/gif" && file.size < 1024 * 1024 ? cleanGif(await readBytes(file)) : null;
+                if (gif) return readAsDataUrl(gif);
+                const bitmap = await window.createImageBitmap(file);
+                const scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(bitmap.width, bitmap.height));
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+                canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+                const context = canvas.getContext("2d");
+                const draw = function (type, quality) {
+                    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+                    return new Promise(function (resolve) { canvas.toBlob(resolve, type, quality); });
+                };
+                // Screenshots and drawings stay sharp as PNG, unless that gets too big.
+                let blob = /^image\/(png|webp|gif)$/.test(file.type) ? await draw("image/png") : null;
+                if (!blob || blob.size > 700 * 1024) {
+                    context.fillStyle = "#ffffff";
+                    context.fillRect(0, 0, canvas.width, canvas.height);
+                    blob = await draw("image/jpeg", 0.85);
+                }
+                bitmap.close();
+                return readAsDataUrl(blob);
+            }
+
+            function photoName(file) {
+                const name = file.name.replace(/\.[^.]*$/, "").replace(/[[\]\\`*_<>]/g, " ").trim();
+                return /^(image|img|dsc|pxl|photo)?[\s\d-]*$/i.test(name) ? "Photo" : name;
+            }
+
+            async function addPhotos(files) {
+                const target = doc;
+                if (!target.editable || currentView() === "read") {
+                    showToast(target.editable ? "Switch to Edit to add a photo." : "This document is for reading only.");
+                    return;
+                }
+                const added = [];
+                for (const file of files.filter(function (item) { return /^image\//.test(item.type); })) {
+                    let data;
+                    try {
+                        data = await shrinkPhoto(file);
+                    } catch {
+                        showToast("The browser couldn’t read that picture.");
+                        continue;
+                    }
+                    if (target.photosReady) await target.photosReady;
+                    // Another document may have been opened meanwhile.
+                    if (doc !== target) return;
+                    const used = photosToKeep(target, editor.value).concat(added).reduce(function (sum, photo) { return sum + photo.line.length; }, editor.value.length);
+                    if (used + data.length > MAX_PHOTOS_LENGTH) {
+                        showToast("There’s no room for more photos in this document.");
+                        break;
+                    }
+                    const names = namesIn(editor.value);
+                    let number = 1;
+                    const isTaken = function () {
+                        const name = nameOf({ label: "photo-" + number });
+                        return names.has(name) || target.photos.some(function (photo) { return nameOf(photo) === name; });
+                    };
+                    while (isTaken()) number += 1;
+                    const photo = { label: "photo-" + number, line: "[photo-" + number + "]: " + data, wasUsed: true, name: photoName(file) };
+                    if (!PHOTO_LINE.test(photo.line)) continue;
+                    makePhotoUrl(photo);
+                    target.photos.push(photo);
+                    added.push(photo);
+                }
+                if (!added.length || doc !== target) return;
+                const text = added.map(function (photo) { return "![" + photo.name + "][" + photo.label + "]"; }).join("\n\n");
+                const at = editor.selectionEnd;
+                // The description is selected, ready to be typed over.
+                if (added.length === 1) replaceRange(at, at, text, at + 2, at + 2 + added[0].name.length);
+                else replaceRange(at, at, text, at + text.length, at + text.length);
+            }
+
+            photoInput.addEventListener("change", function () {
+                if (doc && photoInput.files.length) addPhotos(Array.from(photoInput.files));
+            });
+
+            // Web pictures stay hidden until someone agrees, because loading one tells its website who is
+            // reading. Only the addresses on the page right now are approved, not ones added later.
+            function showImageNotice(hidden) {
+                const count = hidden.size;
+                doc.hiddenImages = hidden;
+                imageNotice.hidden = !count;
+                document.getElementById("image-notice-text").textContent = count === 1
+                    ? "1 picture from the web is hidden. Showing it lets the website it comes from see your IP address."
+                    : count + " pictures from the web are hidden. Showing them lets the websites they come from see your IP address.";
+            }
+
+            function showImages() {
+                doc.hiddenImages.forEach(function (address) { doc.shownImages.add(address); });
+                renderedText = null;
+                render();
+                markdownContent.focus({ preventScroll: true });
+            }
+
+            // ---- Copying the finished page ---------------------------------------------
+
+            // Styles travel with the text, because an e-mail or a document has none of ours.
+            const COPY_STYLES = {
+                table: "border-collapse:collapse",
+                th: "border:1px solid #bbbbbb;padding:6px 10px;text-align:left",
+                td: "border:1px solid #bbbbbb;padding:6px 10px",
+                blockquote: "margin:12px 0;padding-left:14px;border-left:3px solid #bbbbbb",
+                pre: "padding:12px;background:#f2f2f2;color:#111111;font-family:Menlo,Consolas,monospace;white-space:pre-wrap",
+                code: "font-family:Menlo,Consolas,monospace",
+                img: "max-width:100%"
+            };
+
+            function pageForCopying() {
+                render();
+                // A document of its own, where nothing loads or runs.
+                const page = document.implementation.createHTMLDocument("").importNode(markdownContent, true);
+                const replaceAll = function (selector, makeText) {
+                    page.querySelectorAll(selector).forEach(function (element) { element.replaceWith(makeText(element)); });
+                };
+                replaceAll(".front-matter", function () { return ""; });
+                replaceAll(".blocked-image", function (element) { return "[" + element.textContent + "]"; });
+                replaceAll("[data-task-line]", function (element) { return element.hasAttribute("checked") ? "☑ " : "☐ "; });
+                page.querySelectorAll(".blocked-link, a[href^='#'], .table-wrap").forEach(function (element) {
+                    element.replaceWith.apply(element, Array.from(element.childNodes));
+                });
+                page.querySelectorAll("*").forEach(function (element) {
+                    const tag = element.localName;
+                    const source = element.getAttribute("src");
+                    const photo = source && doc.photos.find(function (item) { return item.url === source; });
+                    const styles = [COPY_STYLES[tag] || ""];
+                    if (element.classList.contains("align-center")) styles.push("text-align:center");
+                    if (element.classList.contains("align-right")) styles.push("text-align:right");
+                    if (element.classList.contains("task-item")) styles.push("list-style:none");
+                    Array.from(element.attributes).forEach(function (attribute) {
+                        if (!["href", "src", "alt", "start"].includes(attribute.name)) element.removeAttribute(attribute.name);
+                    });
+                    if (photo) element.setAttribute("src", photo.line.match(PHOTO_LINE)[2]);
+                    const style = styles.filter(Boolean).join(";");
+                    if (style) element.setAttribute("style", style);
+                });
+                return page.innerHTML;
+            }
+
+            // The older way to copy, for pages opened from disk in browsers that refuse the newer one.
+            function copyWithEvent(html, text) {
+                let done = false;
+                const fill = function (event) {
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                    event.clipboardData.setData("text/html", html);
+                    event.clipboardData.setData("text/plain", text);
+                    done = true;
+                };
+                const selection = window.getSelection();
+                document.addEventListener("copy", fill, true);
+                try {
+                    // Safari only copies when something is selected.
+                    selection.selectAllChildren(fileName);
+                    document.execCommand("copy");
+                } catch {}
+                document.removeEventListener("copy", fill, true);
+                selection.removeAllRanges();
+                return done;
+            }
+
+            async function copyPage() {
+                exportMenu.open = false;
+                const target = doc;
+                if (target.photosReady) await target.photosReady;
+                if (doc !== target) return;
+                const html = pageForCopying();
+                const text = editor.value;
+                let done = false;
+                try {
+                    await navigator.clipboard.write([new ClipboardItem({
+                        "text/html": new Blob([html], { type: "text/html" }),
+                        "text/plain": new Blob([text], { type: "text/plain" })
+                    })]);
+                    done = true;
+                } catch {
+                    done = copyWithEvent(html, text);
+                }
+                showToast(done ? "Copied. Paste it into an email or a document." : "The browser didn’t allow copying.");
             }
 
             // ---- Views ----------------------------------------------------------------
@@ -2062,13 +3149,22 @@ Licensed under the MIT License. See LICENSE.
             });
 
             window.addEventListener("beforeprint", render);
-            window.addEventListener("pagehide", keepDraft);
+            window.addEventListener("pagehide", function () {
+                // Recent first: that gives the entry its newest version, which the draft then notes.
+                flushRecent();
+                keepDraft();
+            });
+            document.addEventListener("visibilitychange", function () {
+                if (document.visibilityState === "hidden") flushRecent();
+                else if (!doc) showRecent();
+            });
 
             // ---- Editing --------------------------------------------------------------
 
             function textChanged() {
                 lineTops = null;
                 updateStatus();
+                keepRecentSoon();
                 window.clearTimeout(renderTimer);
                 if (currentView() !== "edit") {
                     renderTimer = window.setTimeout(render, Math.max(120, renderTime * 2));
@@ -2354,6 +3450,10 @@ Licensed under the MIT License. See LICENSE.
                 tasks: function () { toggleLines(lineKinds.tasks); },
                 quote: function () { toggleLines(lineKinds.quote); },
                 code: formatCode,
+                photo: function () {
+                    photoInput.value = "";
+                    photoInput.click();
+                },
                 table: function () {
                     const end = editor.selectionEnd;
                     insertBlock(end, end, "| Column 1 | Column 2 |\n| --- | --- |\n|  |  |", 2, 8);
@@ -2367,15 +3467,15 @@ Licensed under the MIT License. See LICENSE.
                 button.addEventListener("click", function () { formats[button.dataset.format](); });
             });
 
-            function insideCodeBlock(position) {
+            function endsInCodeBlock(text) {
                 let fence = "";
-                editor.value.slice(0, position).split("\n").forEach(function (line) {
-                    const match = line.match(/^\s*(`{3,}|~{3,})/);
+                text.split("\n").forEach(function (line) {
+                    const match = line.match(/^\s*(`{3,}(?=[^`]*$)|~{3,})\s*(\S?)/);
                     if (!match) return;
                     if (!fence) fence = match[1];
-                    else if (match[1].startsWith(fence)) fence = "";
+                    else if (match[1].startsWith(fence) && !match[2]) fence = "";
                 });
-                return Boolean(fence);
+                return fence;
             }
 
             // Enter carries a list or quote on to the next line, and ends it on an empty item.
@@ -2385,7 +3485,7 @@ Licensed under the MIT License. See LICENSE.
                 const line = range.lines[0];
                 const match = line.match(LINE_MARKER);
                 if (cursor !== editor.selectionEnd || !match[2] || cursor < range.start + match[0].length) return;
-                if (insideCodeBlock(range.start)) return;
+                if (endsInCodeBlock(editor.value.slice(0, range.start))) return;
                 event.preventDefault();
                 if (!line.slice(match[0].length).trim()) {
                     replaceRange(range.start, range.end, "", range.start, range.start);
@@ -2442,6 +3542,13 @@ Licensed under the MIT License. See LICENSE.
             });
 
             editor.addEventListener("paste", function (event) {
+                const pictures = Array.from(event.clipboardData.files || []).filter(function (file) { return /^image\//.test(file.type); });
+                // Copying from a word processor brings a picture of the text along: then the text wins.
+                if (pictures.length && !event.clipboardData.getData("text/plain")) {
+                    event.preventDefault();
+                    addPhotos(pictures);
+                    return;
+                }
                 const address = event.clipboardData.getData("text/plain").trim();
                 const start = editor.selectionStart;
                 const text = editor.value.slice(start, editor.selectionEnd);
@@ -2480,6 +3587,7 @@ Licensed under the MIT License. See LICENSE.
                 editor.scrollTop = scrollTop;
                 checkbox.focus({ preventScroll: true });
                 // The page already shows the new state, so it doesn't need to be drawn again.
+                checkbox.toggleAttribute("checked", checkbox.checked);
                 renderedText = editor.value;
             });
 
@@ -2494,7 +3602,26 @@ Licensed under the MIT License. See LICENSE.
             onClick("new-document", function () { guard(newDocument); });
             onClick("new-another", function () { guard(newDocument); });
             onClick("save-document", function () { save(false); });
-            onClick("print-document", function () { window.print(); });
+            onClick("print-document", function () {
+                exportMenu.open = false;
+                window.print();
+            });
+            onClick("copy-page", copyPage);
+            onClick("show-images", showImages);
+            onClick("clear-recent", clearRecent);
+
+            // The small menu closes like any other: a click elsewhere, Escape, or moving on.
+            document.addEventListener("click", function (event) {
+                if (!exportMenu.contains(event.target)) exportMenu.open = false;
+            });
+            exportMenu.addEventListener("focusout", function (event) {
+                if (event.relatedTarget && !exportMenu.contains(event.relatedTarget)) exportMenu.open = false;
+            });
+            exportMenu.addEventListener("keydown", function (event) {
+                if (event.key !== "Escape" || !exportMenu.open) return;
+                exportMenu.open = false;
+                exportMenu.querySelector("summary").focus();
+            });
 
             document.addEventListener("keydown", function (event) {
                 const modifier = isMac ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey;
@@ -2517,9 +3644,11 @@ Licensed under the MIT License. See LICENSE.
                 if (!isDirty()) return;
                 event.preventDefault();
                 event.stopImmediatePropagation();
-                guard(function () {
-                    doc.baseline = editor.value;
-                    updateStatus();
+                guard(async function (approval) {
+                    await leaveDocument(approval.isDiscarding);
+                    doc = null;
+                    keepDraft();
+                    window.removeEventListener("beforeunload", warnBeforeLeaving);
                     document.getElementById("logo-refresh").click();
                 });
             }, true);
@@ -2619,22 +3748,48 @@ Licensed under the MIT License. See LICENSE.
 
             function restoreDraft() {
                 let draft = null;
-                try { draft = JSON.parse(sessionStorage.getItem("draft")); } catch {}
+                let place = null;
+                try {
+                    draft = JSON.parse(sessionStorage.getItem("draft"));
+                    place = JSON.parse(sessionStorage.getItem("draft-place"));
+                } catch {}
+                if (place && place.isAhead && place.recent) {
+                    openRecent(place.recent).then(function (isOpen) {
+                        if (isOpen) showToast("Restored your unsaved changes.");
+                        else if (!doc) showDraft(draft, place);
+                    });
+                    return true;
+                }
+                return showDraft(draft, place);
+            }
+
+            function showDraft(draft, place) {
                 if (!draft || typeof draft.text !== "string") return false;
-                const hasOldText = typeof draft.baseline === "string" && Array.isArray(draft.endings);
-                showDocument({
+                const hasOldText = typeof draft.fullBaseline === "string" && Array.isArray(draft.endings);
+                const details = {
                     name: draft.name,
                     // Without the old text nothing equals it, so the draft counts as unsaved until it is saved.
                     baseline: hasOldText ? draft.baseline : null,
+                    fullBaseline: hasOldText ? draft.fullBaseline : null,
                     endings: hasOldText ? draft.endings : null,
                     eol: draft.eol,
-                    bom: draft.bom
-                }, draft.text, draft.view);
+                    bom: draft.bom,
+                    everSaved: Boolean(draft.everSaved),
+                    isDownload: Boolean(draft.isDownload),
+                    photoNames: Array.isArray(draft.photoNames) ? draft.photoNames : [],
+                    recent: place ? place.recent : "",
+                    versions: place ? place.versions : [],
+                    photos: Array.isArray(draft.photos) ? draft.photos : [],
+                    tail: draft.tail || ""
+                };
+                showDocument(details, draft.text, draft.view);
+                if (doc.recent) fetchRest(doc, Boolean(draft.photosElsewhere));
                 showToast("Restored your unsaved changes.");
                 return true;
             }
 
             if (!restoreDraft()) {
+                showRecent();
                 animateIn([
                     document.querySelector(".hero-title"),
                     document.querySelector(".hero-actions")

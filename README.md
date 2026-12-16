@@ -10,6 +10,12 @@ Open `index.html` in your browser, then drag & drop a Markdown file (.md), choos
 
 In Chrome and Edge, **Save** writes back to the file you opened. Safari, Firefox and Brave don't offer that, so you get a downloaded copy instead.
 
+**Recent** keeps what you write or change in your browser, so closing the tab doesn't lose it. Files you only read aren't kept. Your browser can clear it, so save anything important to a file.
+
+**Pictures:** add your own photos and they're stored inside the Markdown file itself. Pictures from the web stay hidden until you press **Show images**, because loading one tells that website your IP address.
+
+**Export** copies the finished page into an email or a document, or prints it to a PDF.
+
 Nothing you open or write leaves your computer.
 
 [Use Markdown Viewer here](https://maxsikorski.github.io/markdown-viewer/)
